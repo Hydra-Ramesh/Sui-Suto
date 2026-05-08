@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: sui-suto-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    restart: unless-stopped
+
+  server:
+    build: ./server
+    container_name: sui-suto-server
+    ports:
+      - "5000:5000"
+    env_file: .env
+    depends_on:
+      - mongodb
+    restart: unless-stopped
+
+  ai-service:
+    build: ./ai-service
+    container_name: sui-suto-ai
+    ports:
+      - "8000:8000"
+    env_file: .env
+    restart: unless-stopped
+
+  client:
+    build: ./client
+    container_name: sui-suto-client
+    ports:
+      - "5173:5173"
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
