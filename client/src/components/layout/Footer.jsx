@@ -169,21 +169,21 @@ export default function Footer() {
                 <li className="flex items-center gap-3">
                   <Phone size={16} className="flex-shrink-0 text-gold" />
                   <a
-                    href="tel:+919999999999"
+                    href="tel:+9189673 72862"
                     className="text-sm transition-colors hover:text-gold"
                     style={{ color: 'var(--text-secondary)' }}
                   >
-                    +91 99999 99999
+                    +91 89673 72862
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
                   <Mail size={16} className="flex-shrink-0 text-gold" />
                   <a
-                    href="mailto:contact@suisuto.com"
+                    href="mailto:chandrimabytanushri2026@gmail.com"
                     className="text-sm transition-colors hover:text-gold"
                     style={{ color: 'var(--text-secondary)' }}
                   >
-                    contact@suisuto.com
+                    chandrimabytanushri2026@gmail.com
                   </a>
                 </li>
               </ul>
