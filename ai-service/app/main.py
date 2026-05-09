@@ -20,7 +20,12 @@ app = FastAPI(title="Sui-Suto AI Service", version="2.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:5000"],
+    allow_origins=[
+        "https://sui-suto.vercel.app",
+        "https://sui-suto-backend.onrender.com",
+        "http://localhost:5173",
+        "http://localhost:5000"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
