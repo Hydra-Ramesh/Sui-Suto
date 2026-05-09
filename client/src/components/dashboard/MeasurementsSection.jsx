@@ -48,7 +48,7 @@ export default function MeasurementsSection() {
       await api.post('/measurements', data);
       setSaved(true);
       setTimeout(() => setSaved(false), 2000);
-    } catch (err) {
+    } catch {
       alert('Failed to save');
     }
     setSaving(false);

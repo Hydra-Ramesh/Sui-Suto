@@ -6,7 +6,7 @@ const api = axios.create({
   withCredentials: true,
 });
 
-export const useAuthStore = create((set, get) => ({
+export const useAuthStore = create((set) => ({
   user: null,
   isAuthenticated: false,
   isLoading: true,

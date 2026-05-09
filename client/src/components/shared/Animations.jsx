@@ -76,7 +76,7 @@ export function FloatingOrb({ color = '#D4AF37', size = 300, top, left, right, b
   );
 }
 
-export function ParallaxSection({ children, speed = 0.5, className = '' }) {
+export function ParallaxSection({ children, className = '' }) {
   return (
     <motion.div
       className={className}
@@ -90,7 +90,7 @@ export function ParallaxSection({ children, speed = 0.5, className = '' }) {
   );
 }
 
-export function AnimatedCounter({ value, suffix = '', duration = 2 }) {
+export function AnimatedCounter({ value, suffix = '' }) {
   return (
     <motion.span
       initial={{ opacity: 0 }}
@@ -130,10 +130,11 @@ export function FadeInWhenVisible({ children, delay = 0, direction = 'up', class
   );
 }
 
-export function StaggerContainer({ children, className = '', staggerDelay = 0.1 }) {
+export function StaggerContainer({ children, className = '', staggerDelay = 0.1, style }) {
   return (
     <motion.div
       className={className}
+      style={style}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: '-50px' }}

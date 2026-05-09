@@ -2,15 +2,15 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { FadeInWhenVisible, FloatingOrb } from '../components/shared/Animations';
-import { Calendar, Upload, Video, Truck, FileText, ChevronRight, ChevronLeft, Check, Camera } from 'lucide-react';
+import { FadeInWhenVisible } from '../components/shared/Animations';
+import { Calendar, Upload, Video, Truck, FileText, ChevronRight, ChevronLeft, Check, Camera, Scissors, Shirt, Heart, Wrench, Gem } from 'lucide-react';
 
 const SERVICE_TYPES = [
-  { key: 'blouse', label: 'Custom Blouse', emoji: '👗', price: '₹500 - ₹5,000' },
-  { key: 'kurti', label: 'Designer Kurti', emoji: '✨', price: '₹800 - ₹8,000' },
-  { key: 'bridal', label: 'Bridal Collection', emoji: '👰', price: '₹3,000 - ₹25,000' },
-  { key: 'alteration', label: 'Alterations', emoji: '🧵', price: '₹200 - ₹1,500' },
-  { key: 'lehenga', label: 'Lehenga Blouse', emoji: '💍', price: '₹2,000 - ₹15,000' },
+  { key: 'blouse', label: 'Custom Blouse', icon: Scissors, price: '₹500 - ₹5,000' },
+  { key: 'kurti', label: 'Designer Kurti', icon: Shirt, price: '₹800 - ₹8,000' },
+  { key: 'bridal', label: 'Bridal Collection', icon: Heart, price: '₹3,000 - ₹25,000' },
+  { key: 'alteration', label: 'Alterations', icon: Wrench, price: '₹200 - ₹1,500' },
+  { key: 'lehenga', label: 'Lehenga Blouse', icon: Gem, price: '₹2,000 - ₹15,000' },
 ];
 
 const TIME_SLOTS = ['10:00 AM', '11:00 AM', '12:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
@@ -39,34 +39,32 @@ export default function BookingPage() {
   };
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-screen pt-24 pb-16 relative overflow-hidden">
-      <FloatingOrb color="rgba(212,175,55,0.06)" size={300} top="10%" right="5%" />
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="sui-workspace-page min-h-screen pt-32 pb-16 relative">
+      <div className="sui-workspace-inner sui-booking-inner max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeInWhenVisible>
           <div className="text-center mb-10">
             <p className="text-sm font-semibold tracking-[0.2em] uppercase text-gold mb-3">{t('booking.book_now', { defaultValue: 'Book Now' })}</p>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>{t('nav.booking')}</h1>
+            <h1 className="sui-workspace-title font-serif text-3xl sm:text-4xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>{t('nav.booking')}</h1>
           </div>
         </FadeInWhenVisible>
 
         {/* Step Indicator */}
-        <div className="flex items-center justify-center gap-2 mb-10">
+        <div className="flex items-center justify-center gap-1.5 sm:gap-2 mb-10 overflow-x-auto pb-2">
           {steps.map((s, i) => (
-            <div key={i} className="flex items-center gap-2">
-              <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all ${
+            <div key={s.title} className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <div className={`h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold transition-all ${
                 i <= step ? 'bg-gradient-to-br from-maroon to-gold text-white shadow-lg' : 'border'
               }`} style={i > step ? { borderColor: 'var(--text-secondary)', color: 'var(--text-secondary)' } : {}}>
                 {i < step ? <Check size={16} /> : i + 1}
               </div>
-              {i < steps.length - 1 && <div className={`w-8 h-0.5 rounded ${i < step ? 'bg-gold' : ''}`} style={i >= step ? { backgroundColor: 'var(--border-color)' } : {}} />}
+              {i < steps.length - 1 && <div className={`h-0.5 w-4 sm:w-8 rounded ${i < step ? 'bg-gold' : ''}`} style={i >= step ? { backgroundColor: 'var(--border-color)' } : {}} />}
             </div>
           ))}
         </div>
 
         {/* Form Card */}
         <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3 }}
-          className="p-6 sm:p-8 rounded-2xl border glass" style={{ borderColor: 'var(--border-color)' }}>
+          className="sui-workspace-card p-6 sm:p-8 rounded-2xl border glass" style={{ borderColor: 'var(--border-color)' }}>
 
           <h2 className="font-serif text-xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
             {steps[step].title}
@@ -75,29 +73,34 @@ export default function BookingPage() {
           {/* Step 0: Service */}
           {step === 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {SERVICE_TYPES.map((svc) => (
+              {SERVICE_TYPES.map((svc) => {
+                const Icon = svc.icon;
+                return (
                 <button key={svc.key} onClick={() => setForm({ ...form, serviceType: svc.key })}
-                  className={`p-4 rounded-xl border text-left transition-all hover:shadow-md ${
+                  className={`p-4 rounded-lg border text-left transition-all hover:shadow-md ${
                     form.serviceType === svc.key ? 'border-gold bg-gold/10 shadow-lg' : ''
                   }`} style={{ borderColor: form.serviceType === svc.key ? '#D4AF37' : 'var(--border-color)', backgroundColor: form.serviceType === svc.key ? undefined : 'var(--bg-secondary)' }}>
-                  <span className="text-3xl">{svc.emoji}</span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gold/10 text-gold">
+                    <Icon size={20} />
+                  </span>
                   <p className="font-semibold mt-2 text-sm" style={{ color: 'var(--text-primary)' }}>{svc.label}</p>
                   <p className="text-xs mt-1 text-gold">{svc.price}</p>
                 </button>
-              ))}
+                );
+              })}
             </div>
           )}
 
           {/* Step 1: Images */}
           {step === 1 && (
             <div className="text-center py-10">
-              <div className="w-24 h-24 mx-auto rounded-2xl border-2 border-dashed flex items-center justify-center mb-4"
+              <div className="w-24 h-24 mx-auto rounded-lg border-2 border-dashed flex items-center justify-center mb-4"
                 style={{ borderColor: 'var(--border-color)' }}>
                 <Camera size={32} className="text-gold/50" />
               </div>
               <p className="text-sm mb-2" style={{ color: 'var(--text-secondary)' }}>Upload reference images (optional)</p>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Drag & drop or click to upload. Max 5 images.</p>
-              <button className="mt-4 px-6 py-2 rounded-xl border text-sm font-medium hover:bg-maroon/10 transition-all"
+              <button className="mt-4 px-6 py-2 rounded-lg border text-sm font-medium hover:bg-maroon/10 transition-all"
                 style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
                 Choose Files
               </button>
@@ -111,7 +114,7 @@ export default function BookingPage() {
                 <label className="block text-xs font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>Select Date</label>
                 <input type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })}
                   min={new Date().toISOString().split('T')[0]}
-                  className="w-full px-4 py-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-gold/30"
+                  className="w-full px-4 py-3 rounded-lg border text-sm outline-none focus:ring-2 focus:ring-gold/30"
                   style={{ backgroundColor: 'var(--bg-tertiary)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }} />
               </div>
               <div>
@@ -119,7 +122,7 @@ export default function BookingPage() {
                 <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                   {TIME_SLOTS.map((slot) => (
                     <button key={slot} onClick={() => setForm({ ...form, timeSlot: slot })}
-                      className={`py-2.5 rounded-xl border text-sm font-medium transition-all ${
+                      className={`py-2.5 rounded-lg border text-sm font-medium transition-all ${
                         form.timeSlot === slot ? 'border-gold bg-gold/10 text-gold' : 'hover:bg-maroon/5'
                       }`} style={{ borderColor: form.timeSlot === slot ? '#D4AF37' : 'var(--border-color)', color: form.timeSlot !== slot ? 'var(--text-secondary)' : undefined }}>
                       {slot}
@@ -133,7 +136,7 @@ export default function BookingPage() {
           {/* Step 3: Options */}
           {step === 3 && (
             <div className="space-y-4">
-              <label className="flex items-center justify-between p-4 rounded-xl border cursor-pointer hover:bg-maroon/5 transition-all"
+              <label className="flex items-center justify-between gap-4 p-4 rounded-lg border cursor-pointer hover:bg-maroon/5 transition-all"
                 style={{ borderColor: 'var(--border-color)' }}>
                 <div className="flex items-center gap-3">
                   <Video size={20} className="text-gold" />
@@ -145,7 +148,7 @@ export default function BookingPage() {
                 <input type="checkbox" checked={form.isVideoConsultation} onChange={(e) => setForm({ ...form, isVideoConsultation: e.target.checked })}
                   className="w-5 h-5 rounded accent-[#D4AF37]" />
               </label>
-              <label className="flex items-center justify-between p-4 rounded-xl border cursor-pointer hover:bg-maroon/5 transition-all"
+              <label className="flex items-center justify-between gap-4 p-4 rounded-lg border cursor-pointer hover:bg-maroon/5 transition-all"
                 style={{ borderColor: 'var(--border-color)' }}>
                 <div className="flex items-center gap-3">
                   <Truck size={20} className="text-gold" />
@@ -161,7 +164,7 @@ export default function BookingPage() {
                 <label className="block text-xs font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>Additional Notes</label>
                 <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} rows={3}
                   placeholder="Any specific requirements, fabric details, or design references..."
-                  className="w-full px-4 py-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-gold/30 resize-none"
+                  className="w-full px-4 py-3 rounded-lg border text-sm outline-none focus:ring-2 focus:ring-gold/30 resize-none"
                   style={{ backgroundColor: 'var(--bg-tertiary)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }} />
               </div>
             </div>
@@ -170,7 +173,7 @@ export default function BookingPage() {
           {/* Step 4: Confirm */}
           {step === 4 && (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl" style={{ backgroundColor: 'var(--bg-tertiary)' }}>
+              <div className="p-4 rounded-lg" style={{ backgroundColor: 'var(--bg-tertiary)' }}>
                 {[
                   ['Service', SERVICE_TYPES.find((s) => s.key === form.serviceType)?.label || '-'],
                   ['Date', form.date || '-'],
@@ -178,14 +181,14 @@ export default function BookingPage() {
                   ['Video Call', form.isVideoConsultation ? 'Yes (Jitsi Meet)' : 'No'],
                   ['Pickup & Delivery', form.pickupRequested ? 'Yes' : 'No'],
                 ].map(([label, value]) => (
-                  <div key={label} className="flex justify-between py-2 border-b last:border-0" style={{ borderColor: 'var(--border-color)' }}>
+                  <div key={label} className="flex justify-between gap-4 py-2 border-b last:border-0" style={{ borderColor: 'var(--border-color)' }}>
                     <span className="text-sm" style={{ color: 'var(--text-muted)' }}>{label}</span>
                     <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>{value}</span>
                   </div>
                 ))}
               </div>
               {form.notes && (
-                <div className="p-4 rounded-xl" style={{ backgroundColor: 'var(--bg-tertiary)' }}>
+                <div className="p-4 rounded-lg" style={{ backgroundColor: 'var(--bg-tertiary)' }}>
                   <p className="text-xs font-medium mb-1" style={{ color: 'var(--text-muted)' }}>Notes</p>
                   <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{form.notes}</p>
                 </div>
@@ -194,20 +197,20 @@ export default function BookingPage() {
           )}
 
           {/* Navigation */}
-          <div className="flex justify-between mt-8">
+          <div className="flex justify-between gap-3 mt-8">
             <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0}
-              className="flex items-center gap-1 px-5 py-2.5 rounded-xl border text-sm font-medium transition-all hover:bg-maroon/10 disabled:opacity-30"
+              className="flex min-h-11 items-center gap-1 px-4 sm:px-5 rounded-lg border text-sm font-medium transition-all hover:bg-maroon/10 disabled:opacity-30"
               style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
               <ChevronLeft size={16} /> {t('common.previous')}
             </button>
             {step < 4 ? (
               <button onClick={() => setStep(Math.min(4, step + 1))}
-                className="flex items-center gap-1 px-5 py-2.5 rounded-xl bg-gradient-to-r from-maroon to-maroon-light text-white text-sm font-semibold shadow-lg hover:shadow-maroon/30 hover:scale-[1.02] transition-all">
+                className="flex min-h-11 items-center gap-1 px-4 sm:px-5 rounded-lg bg-gradient-to-r from-maroon to-maroon-light text-white text-sm font-semibold shadow-lg hover:shadow-maroon/30 hover:scale-[1.02] transition-all">
                 {t('common.next')} <ChevronRight size={16} />
               </button>
             ) : (
               <button onClick={handleSubmit}
-                className="flex items-center gap-1 px-6 py-2.5 rounded-xl bg-gradient-to-r from-gold to-gold-light text-black text-sm font-bold shadow-lg hover:shadow-gold/30 hover:scale-[1.02] transition-all">
+                className="flex min-h-11 items-center gap-1 px-5 sm:px-6 rounded-lg bg-gradient-to-r from-gold to-gold-light text-black text-sm font-bold shadow-lg hover:shadow-gold/30 hover:scale-[1.02] transition-all">
                 <Check size={16} /> {t('common.confirm')}
               </button>
             )}

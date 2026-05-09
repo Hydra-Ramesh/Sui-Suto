@@ -18,7 +18,7 @@ export default function TestimonialsSection() {
   const prev = () => setCurrent((p) => (p - 1 + testimonials.length) % testimonials.length);
 
   return (
-    <section className="py-20 lg:py-28 relative z-20 mb-16" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+    <section className="py-20 lg:py-24 relative z-20" style={{ backgroundColor: 'var(--bg-secondary)' }}>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeInWhenVisible>
           <div className="text-center mb-12">
@@ -37,8 +37,8 @@ export default function TestimonialsSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.4 }}
-              className="w-full p-8 sm:p-10 rounded-2xl border text-center glass"
-              style={{ borderColor: 'var(--border-color)' }}
+              className="w-full p-8 sm:p-10 rounded-lg border text-center"
+              style={{ backgroundColor: 'var(--bg-primary)', borderColor: 'var(--border-color)' }}
             >
               <Quote size={32} className="text-gold/30 mx-auto mb-4" />
               <p className="text-base sm:text-lg leading-relaxed mb-6 font-serif italic" style={{ color: 'var(--text-primary)' }}>

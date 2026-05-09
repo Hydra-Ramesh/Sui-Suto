@@ -7,6 +7,7 @@ import { useAuthStore } from '../../store/authStore';
 import {
   Menu, X, Sun, Moon, Globe, User, LogOut, LayoutDashboard, ChevronDown
 } from 'lucide-react';
+import Container from './Container';
 
 export default function Header() {
   const { t, i18n } = useTranslation();
@@ -23,11 +24,6 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    setMobileOpen(false);
-    setProfileOpen(false);
-  }, [location]);
-
   const toggleLang = () => {
     const newLang = i18n.language === 'en' ? 'bn' : 'en';
     i18n.changeLanguage(newLang);
@@ -41,6 +37,9 @@ export default function Header() {
   ];
 
   const isActive = (path) => location.pathname === path;
+  const isTransparent = location.pathname === '/' && !isScrolled;
+  const headerTextColor = isTransparent ? 'rgba(255, 255, 255, 0.9)' : 'var(--text-primary)';
+  const headerMutedColor = isTransparent ? 'rgba(255, 255, 255, 0.72)' : 'var(--text-secondary)';
 
   return (
     <>
@@ -49,19 +48,19 @@ export default function Header() {
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled
-            ? 'py-2 shadow-lg'
-            : 'py-4'
+          !isTransparent
+            ? 'py-4 shadow-sm'
+            : 'py-6 lg:py-8'
         }`}
         style={{
-          backgroundColor: isScrolled ? 'var(--glass-bg)' : 'transparent',
-          backdropFilter: isScrolled ? 'blur(20px)' : 'none',
-          WebkitBackdropFilter: isScrolled ? 'blur(20px)' : 'none',
-          borderBottom: isScrolled ? '1px solid var(--glass-border)' : 'none',
+          backgroundColor: isTransparent ? 'transparent' : 'var(--glass-bg)',
+          backdropFilter: isTransparent ? 'none' : 'blur(20px)',
+          WebkitBackdropFilter: isTransparent ? 'none' : 'blur(20px)',
+          borderBottom: isTransparent ? 'none' : '1px solid var(--glass-border)',
         }}
       >
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="w-full flex items-center justify-between">
+        <Container>
+          <div className="w-full flex items-center justify-between gap-4">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 group">
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gold to-maroon flex items-center justify-center shadow-lg group-hover:shadow-gold/30 transition-shadow">
@@ -71,24 +70,25 @@ export default function Header() {
                 <h1 className="font-serif text-lg font-bold leading-tight gradient-text-gold">
                   Sui-Suto
                 </h1>
-                <p className="text-[10px] tracking-[0.2em] uppercase" style={{ color: 'var(--text-muted)' }}>
+                <p className="text-[10px] tracking-[0.2em] uppercase" style={{ color: isTransparent ? 'rgba(255, 255, 255, 0.68)' : 'var(--text-muted)' }}>
                   by Chandrima
                 </p>
               </div>
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-6">
               {navLinks.map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className={`relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:bg-maroon/10 ${
+                  onClick={() => setProfileOpen(false)}
+                  className={`relative py-2 text-xs font-serif tracking-[0.15em] uppercase transition-all duration-500 hover:text-gold ${
                     isActive(link.to)
                       ? 'text-gold'
                       : ''
                   }`}
-                  style={{ color: isActive(link.to) ? '#D4AF37' : 'var(--text-primary)' }}
+                  style={{ color: isActive(link.to) ? '#D4AF37' : headerTextColor }}
                 >
                   {link.label}
                   {isActive(link.to) && (
@@ -103,12 +103,12 @@ export default function Header() {
             </nav>
 
             {/* Right Actions */}
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 xl:gap-2">
               {/* Language Toggle */}
               <button
                 onClick={toggleLang}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 hover:bg-maroon/10 border"
-                style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}
+                className="flex items-center gap-1.5 px-2 xl:px-3 py-1.5 text-xs font-serif tracking-widest uppercase transition-all duration-500 hover:text-gold"
+                style={{ color: headerMutedColor }}
                 aria-label="Toggle language"
               >
                 <Globe size={14} />
@@ -118,8 +118,8 @@ export default function Header() {
               {/* Theme Toggle */}
               <button
                 onClick={toggleTheme}
-                className="p-2 rounded-full transition-all duration-300 hover:bg-maroon/10"
-                style={{ color: 'var(--text-secondary)' }}
+                className="p-2 transition-all duration-500 hover:text-gold"
+                style={{ color: headerMutedColor }}
                 aria-label="Toggle theme"
               >
                 <motion.div
@@ -164,6 +164,7 @@ export default function Header() {
                       >
                         <Link
                           to="/dashboard"
+                          onClick={() => setProfileOpen(false)}
                           className="flex items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-maroon/10"
                           style={{ color: 'var(--text-primary)' }}
                         >
@@ -172,6 +173,7 @@ export default function Header() {
                         </Link>
                         <Link
                           to="/dashboard/profile"
+                          onClick={() => setProfileOpen(false)}
                           className="flex items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-maroon/10"
                           style={{ color: 'var(--text-primary)' }}
                         >
@@ -179,7 +181,10 @@ export default function Header() {
                           {t('nav.profile')}
                         </Link>
                         <button
-                          onClick={logout}
+                          onClick={() => {
+                            setProfileOpen(false);
+                            logout();
+                          }}
                           className="flex items-center gap-3 px-4 py-3 text-sm w-full transition-colors hover:bg-red-500/10 text-red-500"
                         >
                           <LogOut size={16} />
@@ -190,17 +195,17 @@ export default function Header() {
                   </AnimatePresence>
                 </div>
               ) : (
-                <div className="hidden lg:flex items-center gap-2">
+                <div className="hidden lg:flex items-center gap-4 xl:gap-6 ml-2 xl:ml-4">
                   <Link
                     to="/login"
-                    className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:bg-maroon/10"
-                    style={{ color: 'var(--text-primary)' }}
+                    className="text-xs font-serif tracking-[0.15em] uppercase transition-all duration-500 hover:text-gold"
+                    style={{ color: headerTextColor }}
                   >
                     {t('nav.login')}
                   </Link>
                   <Link
                     to="/register"
-                    className="px-5 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-maroon to-maroon-light hover:from-maroon-light hover:to-maroon shadow-lg hover:shadow-maroon/30 transition-all duration-300"
+                    className="px-4 xl:px-6 py-2.5 rounded-full text-xs font-serif tracking-[0.1em] uppercase text-black bg-gradient-to-r from-gold to-gold-light hover:scale-105 transition-transform duration-500 shadow-lg shadow-gold/20"
                   >
                     {t('nav.register')}
                   </Link>
@@ -218,7 +223,7 @@ export default function Header() {
               </button>
             </div>
           </div>
-        </div>
+        </Container>
       </motion.header>
 
       {/* Mobile Menu Drawer */}
@@ -237,7 +242,7 @@ export default function Header() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              className="fixed top-0 right-0 bottom-0 w-72 z-50 lg:hidden p-6 flex flex-col shadow-2xl"
+              className="fixed top-0 right-0 bottom-0 w-[min(20rem,calc(100vw-2rem))] z-50 lg:hidden p-6 flex flex-col shadow-2xl"
               style={{ backgroundColor: 'var(--bg-primary)' }}
             >
               <div className="flex items-center justify-between mb-8">
@@ -256,6 +261,7 @@ export default function Header() {
                   <Link
                     key={link.to}
                     to={link.to}
+                    onClick={() => setMobileOpen(false)}
                     className={`px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                       isActive(link.to)
                         ? 'bg-maroon/10 text-gold'
@@ -271,6 +277,7 @@ export default function Header() {
                   <>
                     <Link
                       to="/dashboard"
+                      onClick={() => setMobileOpen(false)}
                       className="px-4 py-3 rounded-xl text-sm font-medium transition-all hover:bg-maroon/5"
                       style={{ color: 'var(--text-primary)' }}
                     >
@@ -278,6 +285,7 @@ export default function Header() {
                     </Link>
                     <Link
                       to="/dashboard/profile"
+                      onClick={() => setMobileOpen(false)}
                       className="px-4 py-3 rounded-xl text-sm font-medium transition-all hover:bg-maroon/5"
                       style={{ color: 'var(--text-primary)' }}
                     >
@@ -290,7 +298,10 @@ export default function Header() {
               <div className="mt-auto pt-6 border-t" style={{ borderColor: 'var(--border-color)' }}>
                 {isAuthenticated ? (
                   <button
-                    onClick={logout}
+                    onClick={() => {
+                      setMobileOpen(false);
+                      logout();
+                    }}
                     className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-red-500 hover:bg-red-500/10 transition-colors"
                   >
                     <LogOut size={16} />
@@ -300,6 +311,7 @@ export default function Header() {
                   <div className="flex flex-col gap-2">
                     <Link
                       to="/login"
+                      onClick={() => setMobileOpen(false)}
                       className="w-full text-center px-4 py-3 rounded-xl text-sm font-medium border transition-all hover:bg-maroon/5"
                       style={{ borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
                     >
@@ -307,6 +319,7 @@ export default function Header() {
                     </Link>
                     <Link
                       to="/register"
+                      onClick={() => setMobileOpen(false)}
                       className="w-full text-center px-4 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-maroon to-maroon-light transition-all"
                     >
                       {t('nav.register')}

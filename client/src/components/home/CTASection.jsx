@@ -2,16 +2,13 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
-import { FloatingOrb } from '../shared/Animations';
 
 export default function CTASection() {
   const { t } = useTranslation();
 
   return (
-    <section className="relative py-20 lg:py-28 overflow-hidden z-20 mb-24">
+    <section className="relative py-20 lg:py-24 overflow-hidden z-20">
       <div className="absolute inset-0 gradient-premium" />
-      <FloatingOrb color="rgba(212,175,55,0.1)" size={300} top="10%" left="10%" />
-      <FloatingOrb color="rgba(128,0,32,0.08)" size={250} bottom="10%" right="10%" delay={3} />
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>

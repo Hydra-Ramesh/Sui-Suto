@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { MessageCircle, X, Send, Sparkles, Bot, User, Mic, MicOff, Lightbulb, Trash2 } from 'lucide-react';
+import { MessageCircle, X, Send, Sparkles, Bot, Mic, MicOff, Lightbulb, Trash2 } from 'lucide-react';
 import axios from 'axios';
 
 const api = axios.create({ baseURL: '/api', withCredentials: true });
@@ -101,7 +101,7 @@ export default function ChatWidget() {
 
       mediaRecorder.start();
       setRecording(true);
-    } catch (err) {
+    } catch {
       console.error('Microphone access denied');
     }
   }, []);
@@ -134,7 +134,7 @@ export default function ChatWidget() {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-6 right-6 z-50 w-[380px] h-[540px] rounded-2xl shadow-2xl flex flex-col overflow-hidden border"
+            className="fixed bottom-4 right-4 left-4 z-50 h-[min(540px,calc(100vh-2rem))] rounded-lg shadow-2xl flex flex-col overflow-hidden border sm:left-auto sm:bottom-6 sm:right-6 sm:w-[380px]"
             style={{ backgroundColor: 'var(--bg-primary)', borderColor: 'var(--border-color)' }}
           >
             {/* Header */}
@@ -254,7 +254,7 @@ export default function ChatWidget() {
                 </button>
               </div>
               <p className="text-[9px] text-center mt-1.5" style={{ color: 'var(--text-muted)' }}>
-                Powered by Groq AI • Hold 🎤 to speak
+                Powered by Groq AI - hold the mic button to speak
               </p>
             </div>
           </motion.div>

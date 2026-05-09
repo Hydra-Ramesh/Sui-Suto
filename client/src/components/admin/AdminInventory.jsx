@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Package, Plus, Trash2, Edit2, Save } from 'lucide-react';
+import { Package, Plus, Trash2, Save, AlertTriangle } from 'lucide-react';
 import axios from 'axios';
 const api = axios.create({ baseURL: '/api', withCredentials: true });
 const CATS = ['fabric','thread','button','zipper','lining','embellishment','other'];
@@ -41,7 +41,12 @@ export default function AdminInventory() {
             <tr key={it._id} className="border-b last:border-0" style={{ borderColor:'var(--border-color)' }}>
               <td className="py-2 px-2 font-semibold" style={{ color:'var(--text-primary)' }}>{it.name}</td>
               <td className="py-2 px-2 capitalize" style={{ color:'var(--text-secondary)' }}>{it.category}</td>
-              <td className="py-2 px-2" style={{ color: it.quantity <= (it.reorderLevel||5) ? '#ef4444' : 'var(--text-secondary)' }}>{it.quantity}{it.quantity <= (it.reorderLevel||5) && ' ⚠️'}</td>
+              <td className="py-2 px-2" style={{ color: it.quantity <= (it.reorderLevel||5) ? '#ef4444' : 'var(--text-secondary)' }}>
+                <span className="inline-flex items-center gap-1">
+                  {it.quantity}
+                  {it.quantity <= (it.reorderLevel||5) && <AlertTriangle size={12} />}
+                </span>
+              </td>
               <td className="py-2 px-2" style={{ color:'var(--text-secondary)' }}>{it.unit}</td>
               <td className="py-2 px-2 text-gold">₹{it.costPerUnit}</td>
               <td className="py-2 px-2" style={{ color:'var(--text-secondary)' }}>{it.supplier||'-'}</td>

@@ -1,9 +1,8 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { FadeInWhenVisible } from '../components/shared/Animations';
-import { CheckCircle, Circle, Clock, Truck, Scissors, ShieldCheck, Package, Calendar } from 'lucide-react';
+import { CheckCircle, Clock, Truck, Scissors, ShieldCheck, Package, Calendar } from 'lucide-react';
 
 const STATUS_STEPS = [
   { key: 'consultation_booked', icon: Calendar, color: 'text-blue-500' },
@@ -35,14 +34,15 @@ export default function OrderTrackingPage() {
   const { t } = useTranslation();
   const { id } = useParams();
   const order = demoOrder;
+  const displayId = id || order.id;
   const currentIdx = STATUS_STEPS.findIndex((s) => s.key === order.status);
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-screen pt-24 pb-16">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-screen pt-32 pb-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeInWhenVisible>
           <div className="text-center mb-10">
-            <p className="text-sm font-semibold tracking-[0.2em] uppercase text-gold mb-3">Order #{order.id}</p>
+            <p className="text-sm font-semibold tracking-[0.2em] uppercase text-gold mb-3">Order #{displayId}</p>
             <h1 className="font-serif text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>{t('order.track')}</h1>
           </div>
         </FadeInWhenVisible>

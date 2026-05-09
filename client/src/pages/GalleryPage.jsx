@@ -10,15 +10,15 @@ const NECK_PATTERNS = ['Round', 'V-Neck', 'Boat Neck', 'Square', 'Sweetheart', '
 const SLEEVE_TYPES = ['Sleeveless', 'Short', 'Three-Quarter', 'Full', 'Puff', 'Bell', 'Cap'];
 
 const sampleDesigns = [
-  { id: 1, title: 'Royal Maroon Bridal Blouse', category: 'bridal', price: { min: 5000, max: 12000 }, neck: 'Deep Back', sleeve: 'Full', trending: true, emoji: '👰' },
-  { id: 2, title: 'Gold Embroidered Blouse', category: 'blouse', price: { min: 1500, max: 3000 }, neck: 'Round', sleeve: 'Short', trending: true, emoji: '✨' },
-  { id: 3, title: 'Silk Kurti - Indigo', category: 'kurti', price: { min: 1200, max: 2500 }, neck: 'V-Neck', sleeve: 'Three-Quarter', trending: false, emoji: '💜' },
-  { id: 4, title: 'Pastel Pink Party Blouse', category: 'blouse', price: { min: 800, max: 2000 }, neck: 'Boat Neck', sleeve: 'Puff', trending: false, emoji: '🌸' },
-  { id: 5, title: 'Bridal Lehenga Blouse Set', category: 'bridal', price: { min: 8000, max: 25000 }, neck: 'Sweetheart', sleeve: 'Cap', trending: true, emoji: '💍' },
-  { id: 6, title: 'Cotton Everyday Kurti', category: 'kurti', price: { min: 800, max: 1500 }, neck: 'Round', sleeve: 'Short', trending: false, emoji: '🌿' },
-  { id: 7, title: 'Black Designer Blouse', category: 'blouse', price: { min: 1000, max: 2500 }, neck: 'Halter', sleeve: 'Sleeveless', trending: true, emoji: '🖤' },
-  { id: 8, title: 'Festive Red Kurti', category: 'kurti', price: { min: 1500, max: 3500 }, neck: 'Square', sleeve: 'Bell', trending: false, emoji: '❤️' },
-  { id: 9, title: 'Saree Blouse Alteration', category: 'alteration', price: { min: 200, max: 800 }, neck: 'Round', sleeve: 'Short', trending: false, emoji: '🧵' },
+  { id: 1, title: 'Royal Maroon Bridal Blouse', category: 'bridal', price: { min: 5000, max: 12000 }, neck: 'Deep Back', sleeve: 'Full', trending: true, image: '/images/bridal-blouse.png' },
+  { id: 2, title: 'Gold Embroidered Blouse', category: 'blouse', price: { min: 1500, max: 3000 }, neck: 'Round', sleeve: 'Short', trending: true, image: '/images/custom-blouse.png' },
+  { id: 3, title: 'Silk Kurti - Indigo', category: 'kurti', price: { min: 1200, max: 2500 }, neck: 'V-Neck', sleeve: 'Three-Quarter', trending: false, image: '/images/designer-kurti.png' },
+  { id: 4, title: 'Pastel Pink Party Blouse', category: 'blouse', price: { min: 800, max: 2000 }, neck: 'Boat Neck', sleeve: 'Puff', trending: false, image: '/images/custom-blouse.png' },
+  { id: 5, title: 'Bridal Lehenga Blouse Set', category: 'bridal', price: { min: 8000, max: 25000 }, neck: 'Sweetheart', sleeve: 'Cap', trending: true, image: '/images/bridal-blouse.png' },
+  { id: 6, title: 'Cotton Everyday Kurti', category: 'kurti', price: { min: 800, max: 1500 }, neck: 'Round', sleeve: 'Short', trending: false, image: '/images/designer-kurti.png' },
+  { id: 7, title: 'Black Designer Blouse', category: 'blouse', price: { min: 1000, max: 2500 }, neck: 'Halter', sleeve: 'Sleeveless', trending: true, image: '/images/custom-blouse.png' },
+  { id: 8, title: 'Festive Red Kurti', category: 'kurti', price: { min: 1500, max: 3500 }, neck: 'Square', sleeve: 'Bell', trending: false, image: '/images/designer-kurti.png' },
+  { id: 9, title: 'Saree Blouse Alteration', category: 'alteration', price: { min: 200, max: 800 }, neck: 'Round', sleeve: 'Short', trending: false, image: '/images/custom-blouse.png' },
 ];
 
 export default function GalleryPage() {
@@ -26,12 +26,16 @@ export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [search, setSearch] = useState('');
   const [showFilters, setShowFilters] = useState(false);
+  const [neckFilter, setNeckFilter] = useState('');
+  const [sleeveFilter, setSleeveFilter] = useState('');
   const [favorites, setFavorites] = useState(new Set());
   const [preview, setPreview] = useState(null);
 
   const filtered = sampleDesigns.filter((d) => {
     if (activeCategory !== 'all' && d.category !== activeCategory) return false;
     if (search && !d.title.toLowerCase().includes(search.toLowerCase())) return false;
+    if (neckFilter && d.neck !== neckFilter) return false;
+    if (sleeveFilter && d.sleeve !== sleeveFilter) return false;
     return true;
   });
 
@@ -44,13 +48,13 @@ export default function GalleryPage() {
   };
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-screen pt-24 pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="sui-workspace-page min-h-screen pt-32 pb-16">
+      <div className="sui-workspace-inner sui-gallery-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <FadeInWhenVisible>
           <div className="text-center mb-10">
             <p className="text-sm font-semibold tracking-[0.2em] uppercase text-gold mb-3">{t('gallery.collections', { defaultValue: 'Collections' })}</p>
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
+            <h1 className="sui-workspace-title font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
               {t('nav.gallery')}
             </h1>
           </div>
@@ -74,6 +78,25 @@ export default function GalleryPage() {
           </button>
         </div>
 
+        {showFilters && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 rounded-lg border p-4" style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }}>
+            <label className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+              Neck pattern
+              <select value={neckFilter} onChange={(e) => setNeckFilter(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-gold/30" style={{ backgroundColor: 'var(--bg-tertiary)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}>
+                <option value="">Any neck</option>
+                {NECK_PATTERNS.map((neck) => <option key={neck} value={neck}>{neck}</option>)}
+              </select>
+            </label>
+            <label className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+              Sleeve type
+              <select value={sleeveFilter} onChange={(e) => setSleeveFilter(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-gold/30" style={{ backgroundColor: 'var(--bg-tertiary)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}>
+                <option value="">Any sleeve</option>
+                {SLEEVE_TYPES.map((sleeve) => <option key={sleeve} value={sleeve}>{sleeve}</option>)}
+              </select>
+            </label>
+          </div>
+        )}
+
         {/* Category Tabs */}
         <div className="flex flex-wrap gap-2 mb-8">
           {CATEGORIES.map((cat) => (
@@ -88,15 +111,16 @@ export default function GalleryPage() {
         </div>
 
         {/* Design Grid */}
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.08}>
+        <StaggerContainer className="sui-workspace-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.08}>
           {filtered.map((design) => (
             <StaggerItem key={design.id}>
               <Tilt3DCard intensity={6} className="h-full">
-                <div className="group h-full rounded-2xl border overflow-hidden transition-all duration-500 hover:shadow-xl hover:shadow-maroon/5"
+                <div className="sui-workspace-card group h-full rounded-2xl border overflow-hidden transition-all duration-500 hover:shadow-xl hover:shadow-maroon/5"
                   style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }}>
                   {/* Image area */}
-                  <div className="relative h-56 bg-gradient-to-br from-maroon/10 to-gold/10 flex items-center justify-center overflow-hidden">
-                    <span className="text-6xl group-hover:scale-110 transition-transform duration-500">{design.emoji}</span>
+                  <div className="relative h-64 bg-gradient-to-br from-maroon/10 to-gold/10 overflow-hidden">
+                    <img src={design.image} alt={design.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
                     {design.trending && (
                       <span className="absolute top-3 left-3 px-2.5 py-1 bg-gradient-to-r from-gold to-gold-light text-black text-[10px] font-bold rounded-full">
                         {t('gallery.trending', { defaultValue: 'Trending' })}
@@ -154,8 +178,8 @@ export default function GalleryPage() {
               <h2 className="font-serif text-xl font-bold" style={{ color: 'var(--text-primary)' }}>{preview.title}</h2>
               <button onClick={() => setPreview(null)}><X size={20} style={{ color: 'var(--text-muted)' }} /></button>
             </div>
-            <div className="h-48 rounded-xl bg-gradient-to-br from-maroon/10 to-gold/10 flex items-center justify-center mb-4">
-              <span className="text-7xl">{preview.emoji}</span>
+            <div className="h-56 rounded-lg bg-gradient-to-br from-maroon/10 to-gold/10 overflow-hidden mb-4">
+              <img src={preview.image} alt={preview.title} className="h-full w-full object-cover" />
             </div>
             <div className="space-y-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
               <p><strong>Category:</strong> {preview.category}</p>

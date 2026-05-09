@@ -44,9 +44,15 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
+      <div className="sui-app min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
+        <div className="sui-atelier-scene" aria-hidden="true">
+          <span className="sui-loom sui-loom--one" />
+          <span className="sui-loom sui-loom--two" />
+          <span className="sui-thread sui-thread--one" />
+          <span className="sui-thread sui-thread--two" />
+        </div>
         <Header />
-        <main className="flex-1">
+        <main className="sui-page flex-1">
           <Suspense fallback={<PageLoader />}>
             <AnimatePresence mode="wait">
               <Routes>

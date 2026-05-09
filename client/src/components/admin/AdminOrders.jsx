@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ShoppingBag, ChevronDown } from 'lucide-react';
+import { ShoppingBag } from 'lucide-react';
 import axios from 'axios';
 
 const api = axios.create({ baseURL: '/api', withCredentials: true });

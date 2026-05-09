@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useAuthStore } from '../store/authStore';
 import { Eye, EyeOff, Mail, Phone, Lock, User } from 'lucide-react';
-import { FloatingOrb } from '../components/shared/Animations';
 
 export default function RegisterPage() {
   const { t } = useTranslation();
@@ -39,12 +38,11 @@ export default function RegisterPage() {
   ];
 
   return (
-    <div className="min-h-screen pt-20 pb-16 flex items-center relative overflow-hidden">
+    <div className="sui-auth-page min-h-screen pt-28 pb-16 flex items-center relative overflow-hidden">
       <div className="absolute inset-0 gradient-premium opacity-50" />
-      <FloatingOrb color="rgba(212,175,55,0.08)" size={300} top="20%" right="10%" />
 
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="relative w-full max-w-md mx-auto px-4">
-        <div className="p-8 rounded-2xl border glass" style={{ borderColor: 'var(--border-color)' }}>
+        <div className="sui-auth-panel p-8 rounded-2xl border glass" style={{ borderColor: 'var(--border-color)' }}>
           <div className="text-center mb-8">
             <div className="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-gold to-maroon flex items-center justify-center shadow-lg mb-4">
               <span className="text-white font-serif font-bold text-2xl">S</span>

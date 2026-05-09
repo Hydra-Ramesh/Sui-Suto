@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { Scissors, Shirt, Heart, Wrench, Truck, Video } from 'lucide-react';
 import { FadeInWhenVisible, StaggerContainer, StaggerItem, Tilt3DCard } from '../shared/Animations';
+import Container from '../layout/Container';
 
 const icons = [Scissors, Shirt, Heart, Wrench, Truck, Video];
-const colors = ['maroon', 'gold', 'rose', 'maroon-light', 'gold-dark', 'rose-dark'];
 
 export default function ServicesSection() {
   const { t } = useTranslation();
@@ -17,34 +17,41 @@ export default function ServicesSection() {
   ];
 
   return (
-    <section className="py-20 lg:py-28 relative" id="services">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative py-20 lg:py-24" id="services">
+      <Container>
         <FadeInWhenVisible>
-          <div className="text-center mb-16">
+          <div className="mx-auto mb-12 max-w-3xl text-center">
             <p className="text-sm font-semibold tracking-[0.2em] uppercase text-gold mb-3">What We Offer</p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
+            <h2 className="font-serif text-4xl sm:text-5xl font-medium mb-4 tracking-tight" style={{ color: 'var(--text-primary)' }}>
               {t('services.title')}
             </h2>
-            <p className="text-base max-w-2xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
+            <p className="text-lg max-w-2xl mx-auto leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               {t('services.subtitle')}
             </p>
           </div>
         </FadeInWhenVisible>
 
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.1}>
-          {services.map((svc, i) => {
+        <StaggerContainer
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          staggerDelay={0.1}
+          style={{
+            width: 'min(100%, 1280px)',
+            marginInline: 'auto',
+          }}
+        >
+          {services.map((svc) => {
             const Icon = icons[svc.icon];
             return (
               <StaggerItem key={svc.key}>
                 <Tilt3DCard intensity={8} className="h-full">
                   <div
-                    className="group h-full p-6 rounded-2xl border transition-all duration-500 hover:shadow-xl hover:shadow-maroon/5"
+                    className="group h-full p-7 rounded-lg border transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-gold/10"
                     style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }}
                   >
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-maroon/10 to-gold/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                      <Icon size={22} className="text-gold" />
+                    <div className="w-14 h-14 rounded-lg bg-gold/10 flex items-center justify-center mb-6 group-hover:scale-105 transition-all duration-500">
+                      <Icon size={24} className="text-gold" />
                     </div>
-                    <h3 className="font-serif text-lg font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>
+                    <h3 className="font-serif text-2xl font-medium mb-3 tracking-wide" style={{ color: 'var(--text-primary)' }}>
                       {t(`services.${svc.key}`)}
                     </h3>
                     <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
@@ -56,7 +63,7 @@ export default function ServicesSection() {
             );
           })}
         </StaggerContainer>
-      </div>
+      </Container>
     </section>
   );
 }

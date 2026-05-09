@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import {
   MapPin, Phone, Mail, AtSign, MessageCircle,
-  Heart, ExternalLink, Scissors, Share2
+  Heart, ExternalLink, Scissors, Share2, AlertTriangle
 } from 'lucide-react';
+import Container from './Container';
 
 const WHATSAPP_HIRING_LINK = 'https://wa.me/919999999999?text=Hi%2C%20I%20am%20interested%20in%20the%20tailor%20position%20at%20Sui-Suto';
 const WHATSAPP_CONTACT = 'https://wa.me/919999999999';
@@ -38,7 +39,7 @@ export default function Footer() {
             backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px)'
           }} />
         </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <Container className="py-4">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-3 text-white">
               <motion.div
@@ -63,17 +64,13 @@ export default function Footer() {
               <ExternalLink size={12} />
             </a>
           </div>
-        </div>
+        </Container>
       </div>
 
       {/* Main Footer */}
       <div className="relative" style={{ backgroundColor: 'var(--bg-secondary)' }}>
-        {/* Decorative gradient orbs */}
-        <div className="absolute top-0 left-1/4 w-64 h-64 bg-maroon/5 rounded-full blur-[100px] pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-gold/5 rounded-full blur-[100px] pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <Container className="py-20 lg:py-24 relative">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
             {/* Brand Column */}
             <div className="lg:col-span-1">
               <div className="flex items-center gap-2 mb-4">
@@ -123,10 +120,10 @@ export default function Footer() {
 
             {/* Quick Links */}
             <div>
-              <h4 className="font-serif text-base font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>
+              <h4 className="font-serif text-lg font-medium mb-6 tracking-wide" style={{ color: 'var(--text-primary)' }}>
                 {t('footer.quick_links')}
               </h4>
-              <ul className="space-y-2.5">
+              <ul className="space-y-4">
                 {quickLinks.map((link) => (
                   <li key={link.to}>
                     <Link
@@ -143,10 +140,10 @@ export default function Footer() {
 
             {/* Services */}
             <div>
-              <h4 className="font-serif text-base font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>
+              <h4 className="font-serif text-lg font-medium mb-6 tracking-wide" style={{ color: 'var(--text-primary)' }}>
                 {t('footer.services')}
               </h4>
-              <ul className="space-y-2.5">
+              <ul className="space-y-4">
                 {services.map((service, i) => (
                   <li key={i}>
                     <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>
@@ -159,10 +156,10 @@ export default function Footer() {
 
             {/* Contact */}
             <div>
-              <h4 className="font-serif text-base font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>
+              <h4 className="font-serif text-lg font-medium mb-6 tracking-wide" style={{ color: 'var(--text-primary)' }}>
                 {t('footer.contact')}
               </h4>
-              <ul className="space-y-3">
+              <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                   <MapPin size={16} className="mt-0.5 flex-shrink-0 text-gold" />
                   <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>
@@ -194,18 +191,19 @@ export default function Footer() {
           </div>
 
           {/* No Return Policy */}
-          <div className="mt-12 p-4 rounded-xl border" style={{ borderColor: 'var(--border-color)', backgroundColor: 'var(--bg-tertiary)' }}>
-            <p className="text-xs text-center leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-              ⚠️ {t('footer.no_return')}
+          <div className="mt-16 p-5 rounded-lg border border-white/5 bg-white/[0.02] backdrop-blur-md">
+            <p className="flex items-center justify-center gap-2 text-sm text-center leading-relaxed tracking-wide opacity-80" style={{ color: 'var(--text-muted)' }}>
+              <AlertTriangle size={15} className="text-gold shrink-0" />
+              {t('footer.no_return')}
             </p>
           </div>
-        </div>
+        </Container>
 
         {/* Bottom Bar */}
-        <div className="border-t" style={{ borderColor: 'var(--border-color)' }}>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-              <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+        <div className="border-t border-white/5" style={{ borderColor: 'var(--border-color)' }}>
+          <Container className="py-6">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <p className="text-sm tracking-wide opacity-80" style={{ color: 'var(--text-muted)' }}>
                 © {currentYear} {t('brand')}. {t('footer.rights')}.
               </p>
               <div className="flex items-center gap-4">
@@ -217,10 +215,10 @@ export default function Footer() {
                 </Link>
               </div>
               <p className="text-xs flex items-center gap-1" style={{ color: 'var(--text-muted)' }}>
-                Made with <Heart size={12} className="text-rose fill-rose" /> — {t('footer.built_by')}
+                Made with <Heart size={12} className="text-rose fill-rose" /> - {t('footer.built_by')}
               </p>
             </div>
-          </div>
+          </Container>
         </div>
       </div>
     </footer>

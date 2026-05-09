@@ -4,7 +4,7 @@ import axios from 'axios';
 const api = axios.create({ baseURL: '/api', withCredentials: true });
 
 // Load Razorpay script dynamically
-const loadRazorpayScript = () => {
+function loadRazorpayScript() {
   return new Promise((resolve) => {
     if (window.Razorpay) return resolve(true);
     const script = document.createElement('script');
@@ -13,9 +13,9 @@ const loadRazorpayScript = () => {
     script.onerror = () => resolve(false);
     document.body.appendChild(script);
   });
-};
+}
 
-export const initiatePayment = async ({ orderId, amount, type = 'full', user, onSuccess, onError }) => {
+async function initiatePayment({ orderId, amount, type = 'full', user, onSuccess, onError }) {
   const loaded = await loadRazorpayScript();
   if (!loaded) {
     alert('Razorpay SDK failed to load. Check your internet connection.');
@@ -41,7 +41,7 @@ export const initiatePayment = async ({ orderId, amount, type = 'full', user, on
             paymentId: data.paymentId,
           });
           onSuccess?.(verifyRes.data);
-        } catch (err) {
+        } catch {
           onError?.('Payment verification failed');
         }
       },
@@ -65,7 +65,7 @@ export const initiatePayment = async ({ orderId, amount, type = 'full', user, on
   } catch (err) {
     onError?.(err.response?.data?.message || 'Failed to initiate payment');
   }
-};
+}
 
 export default function PaymentButton({ orderId, amount, type = 'full', user, className = '' }) {
   const [loading, setLoading] = useState(false);
@@ -77,8 +77,8 @@ export default function PaymentButton({ orderId, amount, type = 'full', user, cl
       amount,
       type,
       user,
-      onSuccess: (data) => {
-        alert('Payment successful! ✅');
+      onSuccess: () => {
+        alert('Payment successful!');
         setLoading(false);
       },
       onError: (msg) => {

@@ -157,21 +157,11 @@ function AddressesSection() {
   );
 }
 
-function PlaceholderSection({ title, icon: Icon }) {
-  return (
-    <div className="p-6 rounded-2xl border text-center py-16" style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }}>
-      <Icon size={40} className="text-gold mx-auto mb-3" />
-      <h2 className="font-serif text-xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>{title}</h2>
-      <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Coming soon</p>
-    </div>
-  );
-}
-
 export default function DashboardPage() {
   const { t } = useTranslation();
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-screen pt-24 pb-16">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-screen pt-32 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeInWhenVisible>
           <h1 className="font-serif text-3xl font-bold mb-8" style={{ color: 'var(--text-primary)' }}>{t('dashboard.title')}</h1>

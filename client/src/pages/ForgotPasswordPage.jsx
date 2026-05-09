@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { FloatingOrb } from '../components/shared/Animations';
 import { Mail, Phone, ArrowLeft, Send } from 'lucide-react';
 
 export default function ForgotPasswordPage() {
@@ -18,12 +17,11 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen pt-20 pb-16 flex items-center relative overflow-hidden">
+    <div className="sui-auth-page min-h-screen pt-28 pb-16 flex items-center relative overflow-hidden">
       <div className="absolute inset-0 gradient-premium opacity-50" />
-      <FloatingOrb color="rgba(212,175,55,0.08)" size={300} top="20%" left="10%" />
 
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="relative w-full max-w-md mx-auto px-4">
-        <div className="p-8 rounded-2xl border glass" style={{ borderColor: 'var(--border-color)' }}>
+        <div className="sui-auth-panel p-8 rounded-2xl border glass" style={{ borderColor: 'var(--border-color)' }}>
           <div className="text-center mb-8">
             <h1 className="font-serif text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>{t('auth.reset_title')}</h1>
             <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>{t('auth.reset_subtitle')}</p>

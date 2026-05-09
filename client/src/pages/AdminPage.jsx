@@ -1,9 +1,7 @@
-import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { useTranslation } from 'react-i18next';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { FadeInWhenVisible } from '../components/shared/Animations';
-import { BarChart3, ShoppingBag, Calendar, Package, Users, Sparkles } from 'lucide-react';
+import { BarChart3, ShoppingBag, Calendar, Package, Sparkles } from 'lucide-react';
 import AdminDashboard from '../components/admin/AdminDashboard';
 import AdminOrders from '../components/admin/AdminOrders';
 import AdminConsultations from '../components/admin/AdminConsultations';
@@ -36,9 +34,8 @@ function AdminSidebar() {
 }
 
 export default function AdminPage() {
-  const { t } = useTranslation();
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-screen pt-24 pb-16">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-screen pt-32 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeInWhenVisible>
           <h1 className="font-serif text-3xl font-bold mb-8" style={{ color: 'var(--text-primary)' }}>Admin Panel</h1>
